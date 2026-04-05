@@ -1,0 +1,39 @@
+# CSI Nora — Cursor AI Rules
+
+## Project Context
+Angular 17 standalone component application. Singtel CSI enterprise chatbot with hybrid AI (API + Local KB).
+All UI/UX must exactly match the original HTML design — dark theme, Singtel red (#E0001A), Syne + DM Sans fonts.
+
+## Architecture Rules
+- Use Angular 17 standalone components (no NgModules)
+- All state via StateService (BehaviorSubjects + signals)
+- Services are providedIn: 'root' (singleton)
+- Use Angular signals for reactive UI where possible
+- Import HttpClient via provideHttpClient() in app.config.ts
+
+## Coding Standards
+- Strict TypeScript — no `any` unless absolutely necessary
+- Use interfaces from src/app/models/index.ts
+- Services handle all business logic — components are thin
+- SCSS variables from src/styles.scss (CSS custom properties)
+- All localStorage operations go through StorageService only
+- All API calls go through HybridApiService only
+
+## Component Rules
+- Each component has its own .scss file
+- Use OnPush change detection where possible
+- Template event bindings use () syntax, not addEventListener
+- ngModel for two-way binding on form inputs
+- trackBy on all *ngFor loops
+
+## Security Rules (from security model in source)
+- Never log API keys to console
+- All document content sanitized before display
+- Output guard applied to all AI responses
+- Prompt injection patterns checked in HybridApiService
+
+## File Naming
+- Components: kebab-case.component.ts/.html/.scss
+- Services: kebab-case.service.ts
+- Models: index.ts (barrel)
+- Data: kebab-case.data.ts

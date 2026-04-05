@@ -1,0 +1,27 @@
+# Node
+node_modules/
+npm-debug.log*
+
+# Angular build
+dist/
+.angular/
+.sass-cache/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+*.env
+.env.local

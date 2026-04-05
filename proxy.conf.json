@@ -1,0 +1,14 @@
+{
+  "/api/llm": {
+    "target": "http://127.0.0.1:3456",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "silent"
+  },
+  "/api/health": {
+    "target": "http://127.0.0.1:3456",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "silent"
+  }
+}
